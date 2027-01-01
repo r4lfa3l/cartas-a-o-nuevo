@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#241b38">
+  <title>Un pequeño recuerdo ✦</title>
+  <style>
+    :root {
+      --bg: #171321; --panel: #282039; --paper: #f4edf3; --ink: #292033;
+      --accent: #b9a0e4; --accent2: #e5c9dd; --muted: #c8bdd5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: #f8f3fb;
+      background: radial-gradient(circle at 15% 10%, #49365e 0, transparent 35%),
+                  radial-gradient(circle at 90% 80%, #382a52 0, transparent 32%), var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: flex; justify-content: center; padding: 22px 14px 40px;
+    }
+    main { width: min(100%, 680px); }
+    .topline { text-align: center; color: var(--muted); font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; margin: 8px 0 18px; }
+    .screen { display: none; animation: appear .35s ease; }
+    .screen.active { display: block; }
+    @keyframes appear { from {opacity:0; transform:translateY(8px)} to {opacity:1; transform:none} }
+    .card {
+      background: rgba(40,32,57,.94); border: 1px solid rgba(229,201,221,.25);
+      border-radius: 22px; padding: clamp(20px, 5vw, 34px);
+      box-shadow: 0 18px 50px rgba(0,0,0,.25);
+    }
+    h1,h2 { font-family: Georgia, serif; font-weight: 600; }
+    h1 { font-size: clamp(2.3rem, 9vw, 4.2rem); line-height: 1; margin: 12px 0; }
+    h2 { font-size: clamp(1.7rem, 6vw, 2.5rem); margin: 8px 0 12px; }
+    p { line-height: 1.65; color: #e9e0ef; }
+    .eyebrow { color: var(--accent2); letter-spacing: .12em; text-transform: uppercase; font-size: .76rem; font-weight: 700; }
+    .star { color: var(--accent); }
+    button {
+      border: 0; border-radius: 999px; padding: 13px 22px; font: inherit; font-weight: 700;
+      cursor: pointer; color: #21192e; background: linear-gradient(135deg,#e8cfe3,#bda8e9);
+      box-shadow: 0 6px 18px rgba(0,0,0,.2); transition: transform .15s ease, filter .15s ease;
+    }
+    button:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    button:focus-visible, .option:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    .secondary { background: transparent; color: #eee5f5; border: 1px solid #86749e; box-shadow: none; }
+    .actions { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:22px; }
+    .hero { text-align:center; padding: 42px 24px; }
+    .hero .symbol { font-size: 2rem; color: var(--accent2); }
+    .progress { height: 5px; background: #453852; border-radius: 9px; overflow:hidden; margin: 0 0 18px; }
+    .progress span { display:block; height:100%; width:0; background: var(--accent2); transition:width .25s; }
+    .image-wrap { background:#171321; border-radius:15px; overflow:hidden; border:1px solid #756486; }
+    .letter-image { display:block; width:100%; height:auto; max-height:72vh; object-fit:contain; background:#171321; }
+    .image-caption { color:#cfc3dc; font-size:.88rem; text-align:center; margin:12px 0 0; }
+    .quiz-question { margin: 20px 0 16px; font-size:1.1rem; color:#fff; }
+    .options { display:grid; gap:10px; }
+    .option {
+      width:100%; text-align:left; border-radius:14px; padding:14px 16px;
+      color:#f8f2fb; background:#382d49; border:1px solid #6c5b7e; box-shadow:none;
+    }
+    .option.selected { border-color:#ead3e8; background:#554064; }
+    .notice { color:#d9c9e8; font-size:.9rem; min-height:1.5em; margin-top:13px; }
+    .results { display:grid; gap:12px; margin-top:20px; }
+    .result-row { border:1px solid #655477; border-radius:14px; padding:14px; background:#302640; }
+    .result-row strong { display:block; margin-bottom:4px; }
+    .score { font: 600 clamp(2.5rem,10vw,4rem) Georgia,serif; color:#ead3e8; text-align:center; margin:10px 0; }
+    .small { font-size:.84rem; color:#c8bdd5; text-align:center; }
+    .footer { text-align:center; color:#9688a8; font-size:.78rem; margin:22px 0 0; }
+    @media (min-width:600px) { .hero { padding:58px 42px; } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="topline">un pequeño recuerdo · año nuevo <span class="star">✦</span></div>
+
+  <section class="screen active" id="welcome">
+    <div class="card hero">
+      <div class="symbol">✧ ✦ ✧</div>
+      <p class="eyebrow">Antes de empezar</p>
+      <h1>¡Feliz Año<br>Nuevo!</h1>
+      <p>Preparé algo para vos. Son siete imágenes con cartas y recuerdos de tres personas. Miralas con calma y, cuando termines, hay un pequeño cuestionario.</p>
+      <p>¿Listo para empezar?</p>
+      <div class="actions"><button id="startBtn">Comenzar ✦</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="gallery">
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="card">
+      <p class="eyebrow" id="imageCounter">Imagen 1 de 7</p>
+      <h2 id="imageTitle">Carta · Parte 1</h2>
+      <div class="image-wrap"><img class="letter-image" id="letterImage" src="imagenes/carta-rafael-parte-1.jpg" alt="Primera imagen de una carta"></div>
+      <p class="image-caption" id="imageCaption">Tomate tu tiempo para leerla.</p>
+      <div class="actions">
+        <button class="secondary" id="prevBtn">Anterior</button>
+        <button id="nextBtn">Continuar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="quiz">
+    <div class="card">
+      <p class="eyebrow">A ver qué tanto te acordás</p>
+      <h2>Un pequeño cuestionario</h2>
+      <p>¿De quién era cada carta? Elegí una opción en cada pregunta. No hay penalización: al final vas a poder ver las respuestas verdaderas.</p>
+      <div id="questionArea"></div>
+      <div class="actions"><button id="quizNext" disabled>Siguiente</button></div>
+      <p class="notice" id="quizNotice" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="screen" id="results">
+    <div class="card">
+      <p class="eyebrow">Terminaste</p>
+      <h2>¡Ese era el misterio!</h2>
+      <div class="score" id="score">0 de 3</div>
+      <p class="small" id="scoreText"></p>
+      <div class="results" id="resultList"></div>
+      <p>Gracias por tomarte el tiempo de mirar las cartas. <span class="star">✦</span></p>
+      <div class="actions"><button id="restartBtn" class="secondary">Volver a ver</button></div>
+    </div>
+  </section>
+  <p class="footer">hecho con cariño · ✦</p>
+</main>
+
+<script>
+  const images = [
+    {src:"imagenes/carta-rafael-parte-1.jpg", title:"Carta 1 · Parte 1"},
+    {src:"imagenes/carta-rafael-parte-2.jpg", title:"Carta 1 · Parte 2"},
+    {src:"imagenes/carta-rafael-parte-3.jpg", title:"Carta 1 · Parte 3"},
+    {src:"imagenes/carta-pato.jpg", title:"Carta 2"},
+    {src:"imagenes/carta-nahiara-parte-1.png", title:"Carta 3 · Parte 1"},
+    {src:"imagenes/carta-nahiara-parte-2.png", title:"Carta 3 · Parte 2"},
+    {src:"imagenes/carta-nahiara-parte-3.png", title:"Carta 3 · Parte 3"}
+  ];
+  const people = ["Rafael", "Nahiara", "Pato"];
+  const questions = [
+    {label:"¿De quién era la Carta 1 (las tres primeras imágenes)?", answer:"Rafael"},
+    {label:"¿De quién era la Carta 2 (la cuarta imagen)?", answer:"Pato"},
+    {label:"¿De quién era la Carta 3 (las imágenes cinco, seis y siete)?", answer:"Nahiara"}
+  ];
+  let imageIndex = 0, questionIndex = 0;
+  const answers = [null, null, null];
+  const screens = ["welcome","gallery","quiz","results"];
+  function show(id) {
+    screens.forEach(s => document.getElementById(s).classList.toggle("active", s === id));
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  function renderImage() {
+    const item = images[imageIndex];
+    document.getElementById("letterImage").src = item.src;
+    document.getElementById("letterImage").alt = item.title;
+    document.getElementById("imageTitle").textContent = item.title;
+    document.getElementById("imageCounter").textContent = `Imagen ${imageIndex+1} de 7`;
+    document.getElementById("progressBar").style.width = `${((imageIndex+1)/7)*100}%`;
+    document.getElementById("prevBtn").style.visibility = imageIndex === 0 ? "hidden" : "visible";
+    document.getElementById("nextBtn").textContent = imageIndex === 6 ? "Ir al cuestionario" : "Continuar";
+  }
+  document.getElementById("startBtn").addEventListener("click", () => { imageIndex=0; renderImage(); show("gallery"); });
+  document.getElementById("prevBtn").addEventListener("click", () => { if(imageIndex>0) imageIndex--; renderImage(); });
+  document.getElementById("nextBtn").addEventListener("click", () => {
+    if(imageIndex<6){ imageIndex++; renderImage(); }
+    else { questionIndex=0; renderQuestion(); show("quiz"); }
+  });
+  function renderQuestion() {
+    const q = questions[questionIndex];
+    document.getElementById("questionArea").innerHTML = `
+      <p class="eyebrow">Pregunta ${questionIndex+1} de 3</p>
+      <p class="quiz-question">${q.label}</p>
+      <div class="options">${people.map(p => `<button type="button" class="option ${answers[questionIndex]===p?"selected":""}" data-person="${p}">${p}</button>`).join("")}</div>`;
+    document.querySelectorAll(".option").forEach(btn => btn.addEventListener("click", () => {
+      answers[questionIndex] = btn.dataset.person;
+      document.querySelectorAll(".option").forEach(b => b.classList.toggle("selected", b.dataset.person===btn.dataset.person));
+      document.getElementById("quizNext").disabled = false;
+      document.getElementById("quizNotice").textContent = "Respuesta registrada. Al final vas a ver si acertaste.";
+    }));
+    document.getElementById("quizNext").disabled = answers[questionIndex] === null;
+    document.getElementById("quizNext").textContent = questionIndex === 2 ? "Ver resultado" : "Siguiente";
+    document.getElementById("quizNotice").textContent = "";
+  }
+  document.getElementById("quizNext").addEventListener("click", () => {
+    if(answers[questionIndex]===null) return;
+    if(questionIndex<2){ questionIndex++; renderQuestion(); }
+    else renderResults();
+  });
+  function renderResults() {
+    const correct = answers.filter((a,i)=>a===questions[i].answer).length;
+    document.getElementById("score").textContent = `${correct} de 3`;
+    document.getElementById("scoreText").textContent = correct===3 ? "¡Las acertaste todas!" : "Este es el resultado verdadero para que puedas comparar tus respuestas.";
+    document.getElementById("resultList").innerHTML = questions.map((q,i) => `
+      <div class="result-row">
+        <strong>Carta ${i+1}: ${q.answer}</strong>
+        Tu respuesta: ${answers[i]} · ${answers[i]===q.answer ? "¡Acertaste! ✦" : "Esta vez no; ahora ya sabés quién la escribió."}
+      </div>`).join("");
+    show("results");
+  }
+  document.getElementById("restartBtn").addEventListener("click", () => {
+    answers.fill(null); imageIndex=0; questionIndex=0; renderImage(); show("welcome");
+  });
+</script>
+</body>
+</html>

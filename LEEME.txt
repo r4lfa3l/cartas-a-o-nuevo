@@ -1,0 +1,14 @@
+# Página de las cartas
+
+## Publicarla con GitHub Pages
+1. En GitHub, crea un repositorio nuevo (por ejemplo `cartas-ano-nuevo`).
+2. Sube `index.html` y la carpeta `imagenes` completa, conservando los nombres.
+3. En el repositorio, entra en **Settings → Pages**.
+4. En **Build and deployment**, selecciona **Deploy from a branch**.
+5. Elige la rama `main` y la carpeta `/ (root)`, y guarda.
+6. Espera a que GitHub publique la página. El enlace tendrá una forma parecida a `https://TU-USUARIO.github.io/cartas-ano-nuevo/`.
+
+La página está diseñada para celular. Las respuestas del cuestionario se comparan al final con los autores verdaderos:
+- Carta 1 (imágenes 1, 2 y 3): Rafael.
+- Carta 2 (imagen 4): Pato.
+- Carta 3 (imágenes 5, 6 y 7): Nahiara.
